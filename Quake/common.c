@@ -108,33 +108,7 @@ override an explicit setting on the original command line.
 
 //============================================================================
 
-// ClearLink is used for new headnodes
-void ClearLink (link_t *l)
-{
-	l->prev = l->next = l;
-}
 
-void RemoveLink (link_t *l)
-{
-	l->next->prev = l->prev;
-	l->prev->next = l->next;
-}
-
-void InsertLinkBefore (link_t *l, link_t *before)
-{
-	l->next = before;
-	l->prev = before->prev;
-	l->prev->next = l;
-	l->next->prev = l;
-}
-
-void InsertLinkAfter (link_t *l, link_t *after)
-{
-	l->next = after->next;
-	l->prev = after;
-	l->prev->next = l;
-	l->next->prev = l;
-}
 
 /*
 ============================================================================
@@ -270,46 +244,6 @@ skip_prefix:
 	return q_toupper (*s1) - q_toupper (*s2);
 }
 
-int q_strcasecmp (const char *s1, const char *s2)
-{
-	const char *p1 = s1;
-	const char *p2 = s2;
-	char		c1, c2;
-
-	if (p1 == p2)
-		return 0;
-
-	do
-	{
-		c1 = q_tolower (*p1++);
-		c2 = q_tolower (*p2++);
-		if (c1 == '\0')
-			break;
-	} while (c1 == c2);
-
-	return (int)(c1 - c2);
-}
-
-int q_strncasecmp (const char *s1, const char *s2, size_t n)
-{
-	const char *p1 = s1;
-	const char *p2 = s2;
-	char		c1, c2;
-
-	if (p1 == p2 || n == 0)
-		return 0;
-
-	do
-	{
-		c1 = q_tolower (*p1++);
-		c2 = q_tolower (*p2++);
-		if (c1 == '\0' || c1 != c2)
-			break;
-	} while (--n > 0);
-
-	return (int)(c1 - c2);
-}
-
 char *q_strcasestr (const char *haystack, const char *needle)
 {
 	const size_t len = strlen (needle);
@@ -330,11 +264,11 @@ char *q_strcasestr (const char *haystack, const char *needle)
 
 char *q_strlwr (char *str)
 {
-	char *c;
+	char	*c;
 	c = str;
 	while (*c)
 	{
-		*c = q_tolower (*c);
+		*c = q_tolower(*c);
 		c++;
 	}
 	return str;
@@ -342,11 +276,11 @@ char *q_strlwr (char *str)
 
 char *q_strupr (char *str)
 {
-	char *c;
+	char	*c;
 	c = str;
 	while (*c)
 	{
-		*c = q_toupper (*c);
+		*c = q_toupper(*c);
 		c++;
 	}
 	return str;

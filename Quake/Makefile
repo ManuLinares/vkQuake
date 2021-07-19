@@ -91,11 +91,88 @@ LIBS := $(COMMON_LIBS) $(CODECLIBS)
 # ---------------------------
 all: $(BINTOC_EXE) .WAIT $(DEFAULT_TARGET)
 
+%.o:	%.c3
+	~/bin/c3/c3c compile-only -O2 $^
+
 vkquake: $(SHADER_OBJS) $(OBJS)
 	$(LINKER) $(SHADER_OBJS) $(OBJS) $(LDFLAGS) $(LIBS) $(SDL_LIBS) -o $@
 
-#Never strip, we want stack traces	
-#	$(call DO_STRIP,$@)
+GLOBJS = \
+	$(SHADER_OBJS) \
+	gl_refrag.o \
+	gl_rlight.o \
+	gl_rmain.o \
+	gl_fog.o \
+	gl_rmisc.o \
+	r_part.o \
+	r_world.o \
+	gl_screen.o \
+	gl_sky.o \
+	gl_warp.o \
+	$(SYSOBJ_GL_VID) \
+	gl_draw.o \
+	image.o \
+	gl_texmgr.o \
+	gl_mesh.o \
+	gl_heap.o \
+	r_sprite.o \
+	r_alias.o \
+	r_brush.o \
+	gl_model.o
+
+OBJS := strlcat.o \
+	strlcpy.o \
+	$(GLOBJS) \
+	$(SYSOBJ_INPUT) \
+	$(COMOBJ_SND) \
+	$(SYSOBJ_SND) \
+	$(SYSOBJ_CDA) \
+	$(SYSOBJ_NET) \
+	net_dgrm.o \
+	net_loop.o \
+	net_main.o \
+	chase.o \
+	cl_demo.o \
+	cl_input.o \
+	cl_main.o \
+	cl_parse.o \
+	cl_tent.o \
+	console.o \
+	keys.o \
+	menu.o \
+	sbar.o \
+	view.o \
+	wad.o \
+	cmd.o \
+	common.o \
+	crc.o \
+	cvar.o \
+	cfgfile.o \
+	host.o \
+	host_cmd.o \
+	mathlib.o \
+	mdfour.o \
+	pr_cmds.o \
+	pr_ext.o \
+	pr_edict.o \
+	pr_exec.o \
+	sv_main.o \
+	sv_move.o \
+	sv_phys.o \
+	sv_user.o \
+	world.o \
+	zone.o \
+	$(SYSOBJ_SYS) $(SYSOBJ_MAIN) $(SYSOBJ_RES)
+
+# ------------------------
+# Linux build rules
+# ------------------------
+
+vkquake:	$(OBJS)
+	$(LINKER) $(OBJS) $(LDFLAGS) $(LIBS) $(SDL_LIBS) -o $@
+	$(call do_strip,$@)
+
+image.o: lodepng.c lodepng.h stb_image_write.h
 
 release: vkquake
 debug:
