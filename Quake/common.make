@@ -194,7 +194,8 @@ GLOBJS = \
 	r_sprite.o \
 	r_alias.o \
 	r_brush.o \
-	gl_model.o
+	gl_model.o \
+	c3quake.o
 
 OBJS := strlcat.o \
 	strlcpy.o \
@@ -276,6 +277,9 @@ $(BINTOC_EXE): ../Shaders/bintoc.c
 
 %.o: %.c
 	$(CC) $(DFLAGS) -c $(CFLAGS) $(SDL_CFLAGS) -o $@ $<
+
+%.o:	%.c3
+	~/bin/c3/c3c compile-only -O2 --single-module=yes -o c3quake $^
 
 # mem.c includes mimalloc which has warnings that don't apply to MinGW/GCC
 mem.o: mem.c

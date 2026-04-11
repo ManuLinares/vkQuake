@@ -262,30 +262,6 @@ char *q_strcasestr (const char *haystack, const char *needle)
 	return NULL;
 }
 
-char *q_strlwr (char *str)
-{
-	char	*c;
-	c = str;
-	while (*c)
-	{
-		*c = q_tolower(*c);
-		c++;
-	}
-	return str;
-}
-
-char *q_strupr (char *str)
-{
-	char	*c;
-	c = str;
-	while (*c)
-	{
-		*c = q_toupper(*c);
-		c++;
-	}
-	return str;
-}
-
 char *q_strtrim (char *str)
 {
 	// trim leading and ending whitespaces:

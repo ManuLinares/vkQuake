@@ -6,8 +6,6 @@ struct Link
     Link *next;
 }
 
-char[1024] com_token @cname("com_token");
-
 extern fn int printf(char *, ...);
 
 fn void Link.clear(Link *link) @export("ClearLink")
