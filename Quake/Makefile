@@ -92,7 +92,7 @@ LIBS := $(COMMON_LIBS) $(CODECLIBS)
 all: $(BINTOC_EXE) .WAIT $(DEFAULT_TARGET)
 
 %.o:	%.c3
-	~/bin/c3/c3c compile-only -O2 $^
+	~/bin/c3/c3c compile-only -O2 --single-module=yes -o c3quake $^
 
 vkquake: $(SHADER_OBJS) $(OBJS)
 	$(LINKER) $(SHADER_OBJS) $(OBJS) $(LDFLAGS) $(LIBS) $(SDL_LIBS) -o $@
