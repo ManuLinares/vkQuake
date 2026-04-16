@@ -8,6 +8,7 @@ LINKER = $(CC)
 STRIP ?= strip
 WINDRES ?= windres
 GLSLANG = glslangValidator
+C3C ?= $(shell command -v c3c 2>/dev/null || if [ -x $(HOME)/bin/c3/c3c ]; then echo $(HOME)/bin/c3/c3c; fi)
 DEBUG ?= 0
 
 CHECK_GCC = $(shell if echo | $(CC) $(1) -Werror -S -o /dev/null -xc - > /dev/null 2>&1; then echo "$(1)"; else echo "$(2)"; fi;)
@@ -279,7 +280,7 @@ $(BINTOC_EXE): ../Shaders/bintoc.c
 	$(CC) $(DFLAGS) -c $(CFLAGS) $(SDL_CFLAGS) -o $@ $<
 
 %.o:	%.c3
-	~/bin/c3/c3c compile-only -O2 --single-module=yes -o c3quake $^
+	$(C3C) compile-only -O2 --single-module=yes -o c3quake $^
 
 # mem.c includes mimalloc which has warnings that don't apply to MinGW/GCC
 mem.o: mem.c

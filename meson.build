@@ -189,6 +189,23 @@ srcs = [
 	 run_generate_embedded_pak,
 ]
 
+c3c = find_program('c3c', required : get_option('use_c3'))
+if not c3c.found() and get_option('c3c_path') != ''
+    c3c = find_program(get_option('c3c_path'), required : get_option('use_c3'))
+endif
+
+if c3c.found()
+    c3_opts = {'0': '--optlevel=none', '1': '--optlevel=less', '2': '--optlevel=more', '3': '--optlevel=more', 's': '--optsize=small'}
+    cmd = [c3c, 'compile-only', '--single-module=yes', '-o', 'c3quake', '@INPUT@']
+    if get_option('optimization') in c3_opts
+        cmd += c3_opts[get_option('optimization')]
+    endif
+    if get_option('debug')
+        cmd += '-g'
+    endif
+    srcs += custom_target('c3quake_obj', input : 'Quake/c3quake.c3', output : 'c3quake.o', command : cmd)
+endif
+
 cflags = ['-Wall', '-Wno-trigraphs', '-Werror', '-std=gnu11']
 
 if use_sdl3

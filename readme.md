@@ -27,9 +27,7 @@ It adds a small amount of C3 code converted from the C code to demonstrate C ABI
 
 ## Using C3
 
-Currently, the Makefile assumes the presence of C3 in ~/bin/c3/ and it only actually compiles a single C3 file. This is tested and works on MacOS. Other platforms should be similar.
-
-While the latest version of vkQuake supports Meson, only using `make` is supported for now.
+Both Meson and `make` support C3 compilation and will automatically detect `c3c` in your PATH. For Meson, you can also provide a custom path via `-Dc3c_path`.
 
 ## Installation
 
